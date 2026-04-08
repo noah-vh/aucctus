@@ -5,7 +5,7 @@ import { api } from "../../../../../convex/_generated/api";
 
 export const maxDuration = 30;
 
-const convex = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL || "");
+function getConvex() { return new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL || ""); }
 
 const HIRING_KEYWORDS = [
   "hiring",
@@ -82,7 +82,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const firstUrl = results[0]?.url ?? "https://www.google.com/search?q=" + encodeURIComponent(query);
-    await convex.mutation(api.brain.insertSignal, {
+    await getConvex().mutation(api.brain.insertSignal, {
       idea_id: idea_id as any,
       signal_type: "hiring_trend",
       value: String(hiringCount),

@@ -5,7 +5,7 @@ import { api } from "../../../../../convex/_generated/api";
 
 export const maxDuration = 30;
 
-const convex = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL || "");
+function getConvex() { return new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL || ""); }
 
 const FUNDING_KEYWORDS = ["$", "million", "billion", "raised", "series", "seed", "round", "funding", "valuation", "invested"];
 
@@ -85,7 +85,7 @@ export async function POST(request: NextRequest) {
   // Fetch existing funding events for dedup
   let existingEvents: Array<{ company_name: string; round: string }> = [];
   try {
-    existingEvents = await convex.query(api.brain.getFundingByIdea, {
+    existingEvents = await getConvex().query(api.brain.getFundingByIdea, {
       idea_id: idea_id as any,
     });
     console.log(`[funding-pulse] Found ${existingEvents.length} existing funding events for idea`);
@@ -130,7 +130,7 @@ export async function POST(request: NextRequest) {
     const today = new Date().toISOString().slice(0, 10);
 
     try {
-      await convex.mutation(api.brain.insertFunding, {
+      await getConvex().mutation(api.brain.insertFunding, {
         idea_id: idea_id as any,
         company_name: company,
         round,

@@ -6,9 +6,9 @@ import { api } from "../../../../convex/_generated/api";
 // Allow long-running research (up to 5 minutes)
 export const maxDuration = 300;
 
-const convex = new ConvexHttpClient(
-  process.env.NEXT_PUBLIC_CONVEX_URL || ""
-);
+function getConvex() {
+  return new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL || "");
+}
 
 // Track running research to prevent duplicates and allow status checks
 const runningResearch = new Map<
@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
     // Find or create idea (dedup by description)
     let ideaId = idea_id;
     if (!skip_idea_create && !ideaId) {
-      const existingIdeas = await convex.query(api.ideas.list);
+      const existingIdeas = await getConvex().query(api.ideas.list);
       const existing = existingIdeas?.find(
         (i: any) =>
           i.description.toLowerCase().trim() ===
@@ -54,7 +54,7 @@ export async function POST(request: NextRequest) {
         ideaId = existing._id;
         console.log("[research] Found existing idea:", ideaId);
       } else {
-        ideaId = await convex.mutation(api.ideas.create, {
+        ideaId = await getConvex().mutation(api.ideas.create, {
           description: description.trim(),
         });
         console.log("[research] Created new idea:", ideaId);
@@ -86,7 +86,7 @@ export async function POST(request: NextRequest) {
 
         // Write verdict to Convex on success
         if (result.success && result.verdict && result.verdict.confidence > 0) {
-          await convex.mutation(api.brain.updateIdeaVerdict, {
+          await getConvex().mutation(api.brain.updateIdeaVerdict, {
             idea_id: ideaId as any,
             recommendation: result.verdict.recommendation,
             confidence: result.verdict.confidence,

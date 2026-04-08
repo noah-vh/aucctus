@@ -2,14 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { ConvexHttpClient } from "convex/browser";
 import { api } from "../../../../convex/_generated/api";
 
-const convex = new ConvexHttpClient(
-  process.env.NEXT_PUBLIC_CONVEX_URL || ""
-);
+function getConvex() {
+  return new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL || "");
+}
 
-/**
- * Check the status of a research run for an idea.
- * Returns the latest verdict if research has completed.
- */
 export async function GET(request: NextRequest) {
   const ideaId = request.nextUrl.searchParams.get("idea_id");
 
@@ -18,6 +14,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
+    const convex = getConvex();
     const idea = await convex.query(api.ideas.get, { id: ideaId as any });
 
     if (!idea) {

@@ -5,7 +5,7 @@ import { api } from "../../../../../convex/_generated/api";
 
 export const maxDuration = 30;
 
-const convex = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL || "");
+function getConvex() { return new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL || ""); }
 
 const SIGNIFICANT_KEYWORDS = [
   "acquired",
@@ -85,7 +85,7 @@ export async function POST(request: NextRequest) {
     );
 
     try {
-      await convex.mutation(api.brain.insertSignal, {
+      await getConvex().mutation(api.brain.insertSignal, {
         idea_id: idea_id as any,
         signal_type: "news_alert",
         value: result.title,

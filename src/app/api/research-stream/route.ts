@@ -5,9 +5,9 @@ import { api } from "../../../../convex/_generated/api";
 
 export const maxDuration = 300;
 
-const convex = new ConvexHttpClient(
-  process.env.NEXT_PUBLIC_CONVEX_URL || ""
-);
+function getConvex() {
+  return new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL || "");
+}
 
 export async function POST(request: NextRequest) {
   const body = await request.json();
@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
         emit({ type: "status", agent: "system", message: "Preparing research...", timestamp: Date.now() });
 
         let ideaId: string;
-        const existingIdeas = await convex.query(api.ideas.list);
+        const existingIdeas = await getConvex().query(api.ideas.list);
         const existing = existingIdeas?.find(
           (i: any) =>
             i.description.toLowerCase().trim() ===
@@ -70,7 +70,7 @@ export async function POST(request: NextRequest) {
           ideaId = existing._id;
           emit({ type: "status", agent: "system", message: "Found existing idea - running updated research...", timestamp: Date.now() });
         } else {
-          ideaId = await convex.mutation(api.ideas.create, {
+          ideaId = await getConvex().mutation(api.ideas.create, {
             description: description.trim(),
           });
           emit({ type: "status", agent: "system", message: "Created new idea record.", timestamp: Date.now() });
@@ -82,7 +82,7 @@ export async function POST(request: NextRequest) {
         // Link session to idea if we have a session
         if (session_id) {
           try {
-            await convex.mutation(api.chat.updateSession, {
+            await getConvex().mutation(api.chat.updateSession, {
               id: session_id as any,
               idea_id: ideaId as any,
             });
@@ -103,7 +103,7 @@ export async function POST(request: NextRequest) {
             if (event.type === "agent_start" && agentName !== "system") {
               // Create a new message for this agent
               try {
-                const msgId = await convex.mutation(api.chat.addMessage, {
+                const msgId = await getConvex().mutation(api.chat.addMessage, {
                   session_id: session_id as any,
                   role: "assistant",
                   content: "",
@@ -124,7 +124,7 @@ export async function POST(request: NextRequest) {
               events.push(event);
               if (msgId) {
                 try {
-                  await convex.mutation(api.chat.updateMessage, {
+                  await getConvex().mutation(api.chat.updateMessage, {
                     id: msgId as any,
                     content: event.message || "",
                     agent_events: JSON.stringify(events),
@@ -148,7 +148,7 @@ export async function POST(request: NextRequest) {
               const msgId = agentMessageIds.get(agentName);
               if (msgId && events.length % 5 === 0) {
                 try {
-                  await convex.mutation(api.chat.updateMessage, {
+                  await getConvex().mutation(api.chat.updateMessage, {
                     id: msgId as any,
                     agent_events: JSON.stringify(events),
                   });
@@ -170,7 +170,7 @@ export async function POST(request: NextRequest) {
 
         // Write verdict to Convex
         if (verdict.confidence > 0) {
-          await convex.mutation(api.brain.updateIdeaVerdict, {
+          await getConvex().mutation(api.brain.updateIdeaVerdict, {
             idea_id: ideaId as any,
             recommendation: verdict.recommendation,
             confidence: verdict.confidence,
@@ -197,7 +197,7 @@ export async function POST(request: NextRequest) {
           ].filter(Boolean).join("\n");
 
           try {
-            await convex.mutation(api.chat.addMessage, {
+            await getConvex().mutation(api.chat.addMessage, {
               session_id: session_id as any,
               role: "assistant",
               content: verdictText,
@@ -221,7 +221,7 @@ export async function POST(request: NextRequest) {
         // Write error to chat
         if (session_id) {
           try {
-            await convex.mutation(api.chat.addMessage, {
+            await getConvex().mutation(api.chat.addMessage, {
               session_id: session_id as any,
               role: "assistant",
               content: `Research error: ${message}`,
