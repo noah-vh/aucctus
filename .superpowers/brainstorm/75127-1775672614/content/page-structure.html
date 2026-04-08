@@ -1,0 +1,74 @@
+<h2>Landing Page Structure</h2>
+<p class="subtitle">How should the page be organized? Pick the layout that fits best.</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Single Scroll — Sectioned</h3>
+      <p>One long page with distinct sections: Hero → Agent Architecture diagram → Feature walkthrough (screenshots of each page) → Data Model visualization → Live Stats footer. Smooth scroll navigation with a sticky mini-nav at top. Clean, linear storytelling.</p>
+      <div style="margin-top: 12px; padding: 16px; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid rgba(255,255,255,0.06); font-family: monospace; font-size: 11px; line-height: 1.8; color: rgba(255,255,255,0.5);">
+        ┌─────────────────────────────┐<br>
+        │  Hero: "Aucctus System"     │<br>
+        │  subtitle + live stats bar  │<br>
+        ├─────────────────────────────┤<br>
+        │  ┌───┐  ┌───┐  ┌───┐       │<br>
+        │  │ I │→ │ F │→ │ G │→ 🎯   │<br>
+        │  └───┘  └───┘  └───┘       │<br>
+        │  Agent Architecture Diagram │<br>
+        ├─────────────────────────────┤<br>
+        │  Feature Cards (4-6)        │<br>
+        │  ┌────┐ ┌────┐ ┌────┐      │<br>
+        │  │Chat│ │Idea│ │Mon.│      │<br>
+        │  └────┘ └────┘ └────┘      │<br>
+        ├─────────────────────────────┤<br>
+        │  Data Model (entity map)    │<br>
+        ├─────────────────────────────┤<br>
+        │  Live Stats from Convex     │<br>
+        └─────────────────────────────┘
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Tabbed Sections</h3>
+      <p>A hero at top with live stats, then a tabbed interface below: "Architecture" | "Features" | "Data Model". Each tab is its own focused view. Less scrolling, more focused exploration. Good for people who want to jump to specific sections.</p>
+      <div style="margin-top: 12px; padding: 16px; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid rgba(255,255,255,0.06); font-family: monospace; font-size: 11px; line-height: 1.8; color: rgba(255,255,255,0.5);">
+        ┌─────────────────────────────┐<br>
+        │  Hero: "Aucctus System"     │<br>
+        │  live stats row             │<br>
+        ├─────────────────────────────┤<br>
+        │ [Architecture] [Features]   │<br>
+        │ [Data Model]                │<br>
+        ├─────────────────────────────┤<br>
+        │                             │<br>
+        │  (active tab content here)  │<br>
+        │                             │<br>
+        └─────────────────────────────┘
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Bento Grid</h3>
+      <p>A dense, visual overview — everything visible at once in a grid of cards. Architecture diagram takes the large center card, feature screenshots fill surrounding cards, stats are inline. Like a Notion-style dashboard of the system itself. Most visual density.</p>
+      <div style="margin-top: 12px; padding: 16px; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid rgba(255,255,255,0.06); font-family: monospace; font-size: 11px; line-height: 1.8; color: rgba(255,255,255,0.5);">
+        ┌─────────────────────────────┐<br>
+        │  Hero: title + stats        │<br>
+        ├──────────┬──────────────────┤<br>
+        │          │  ┌────┐ ┌────┐  │<br>
+        │ Arch.    │  │Chat│ │Dash│  │<br>
+        │ Diagram  │  └────┘ └────┘  │<br>
+        │ (large)  │  ┌────┐ ┌────┐  │<br>
+        │          │  │Idea│ │Mon.│  │<br>
+        ├──────────┘  └────┘ └────┘  │<br>
+        │  Data Model  │  Live Stats │<br>
+        └──────────────┴─────────────┘
+      </div>
+    </div>
+  </div>
+</div>
